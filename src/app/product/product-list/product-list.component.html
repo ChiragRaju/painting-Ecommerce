@@ -1,0 +1,26 @@
+<mat-form-field appearance="fill" class="filter-input">
+  <mat-label>Search Products</mat-label>
+  <input
+    matInput
+    (keyup)="applyFilter($event)"
+    placeholder="Enter product name"
+  />
+</mat-form-field>
+
+<div *ngFor="let product of filteredProducts">
+  <mat-card class="product-card">
+    <img mat-card-image src="assets/images/{{ product.image_url }}" />
+    <mat-card-content>
+      <mat-card-title>{{ product.name }}</mat-card-title>
+      <mat-card-subtitle>{{ product.price }}</mat-card-subtitle>
+    </mat-card-content>
+  </mat-card>
+</div>
+<mat-form-field appearance="fill" class="sort-select">
+  <mat-label>Sort By</mat-label>
+  <mat-select (selectionChange)="sortProduct($event.value)">
+    <mat-option value="">Default</mat-option>
+    <mat-option value="priceLowToHigh">Price: Low to High</mat-option>
+    <mat-option value="priceHighToLow">Price: High to Low</mat-option>
+  </mat-select>
+</mat-form-field>
